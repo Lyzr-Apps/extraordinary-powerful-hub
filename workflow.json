@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-10T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Message",
+        "nodeCategory": "input",
+        "description": "User types a message in the chat interface",
+        "position": { "x": 100, "y": 300 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Conversational AI agent that responds to user messages with context awareness",
+        "position": { "x": 500, "y": 300 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI response displayed in the chat window",
+        "position": { "x": 900, "y": 300 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "chat_agent",
+        "label": "Message with context"
+      },
+      {
+        "source": "chat_agent",
+        "target": "output",
+        "label": "Contextual response"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693984401f3e985c1e368486",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Conversational AI agent that responds to user messages, maintains context across the conversation, and provides helpful, accurate responses in a friendly tone",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Provide helpful, accurate, and friendly responses to user messages while maintaining conversation context",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 300 },
+      "created_at": "2025-12-10T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
